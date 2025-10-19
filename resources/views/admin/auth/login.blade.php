@@ -1,4 +1,13 @@
 <x-guest-layout>
+  <x-slot name="logo">
+    <div class="w-28">
+      <a href="/">
+        <x-application-logo>
+
+        </x-application-logo>
+      </a>
+    </div><!-- /.w-28 -->
+  </x-slot>
   <p class="text-white">管理者用</p>
   <!-- Session Status -->
   <x-auth-session-status class="mb-4" :status="session('status')" />
