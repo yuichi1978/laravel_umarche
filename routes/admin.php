@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\Auth\PasswordController;
 use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\Auth\RegisteredUserController;
 use App\Http\Controllers\Admin\Auth\VerifyEmailController;
+use App\Http\Controllers\Admin\OwnersController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,6 +20,9 @@ Route::get('/admin', function () {
   }
   return redirect()->route('admin.login');
 })->name('admin.home');
+
+Route::resource('owners', OwnersController::class)
+->middleware('auth:admin');
 
 // 管理者用ゲストルート（未ログイン）
 Route::prefix('admin')->middleware('guest:admins')->name('admin.')->group(function () {
@@ -40,6 +44,8 @@ Route::prefix('admin')->middleware('auth:admins')->name('admin.')->group(functio
   Route::get('/dashboard', function () {
     return view('admin.dashboard');
   })->middleware('verified')->name('dashboard');
+
+  Route::resource('owners', OwnersController::class);
 
   Route::get('verify-email', EmailVerificationPromptController::class)->name('verification.notice');
   Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)

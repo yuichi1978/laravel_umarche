@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Owner;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules;
+
+class OwnersController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $owners = Owner::orderBy('created_at', 'desc')->paginate(10);
+        return view('admin.owners.index', compact('owners'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.owners.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:owners'],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ]);
+
+        Owner::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+        ]);
+
+        return redirect()->route('admin.owners.index')->with('success', 'オーナーを登録しました');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Owner $owner)
+    {
+        return view('admin.owners.show', compact('owner'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Owner $owner)
+    {
+        return view('admin.owners.edit', compact('owner'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Owner $owner)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:owners,email,' . $owner->id],
+        ]);
+
+        $owner->update([
+            'name' => $request->name,
+            'email' => $request->email,
+        ]);
+
+        return redirect()->route('admin.owners.index')->with('success', 'オーナー情報を更新しました');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Owner $owner)
+    {
+        $owner->delete();
+        return redirect()->route('admin.owners.index')->with('success', 'オーナーを削除しました');
+    }
+}
