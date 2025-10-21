@@ -7,6 +7,8 @@ use App\Models\Owner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class OwnersController extends Controller
 {
@@ -15,7 +17,8 @@ class OwnersController extends Controller
      */
     public function index()
     {
-        $owners = Owner::orderBy('created_at', 'desc')->paginate(10);
+        $owners = Owner::all();
+
         return view('admin.owners.index', compact('owners'));
     }
 

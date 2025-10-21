@@ -1,63 +1,45 @@
 <x-app-layout>
   <x-slot name="header">
-    <div class="flex justify-between items-center">
-      <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-        {{ __('オーナー管理') }}
-      </h2>
-      <a href="{{ route('admin.owners.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-        新規登録
-      </a>
-    </div>
+    <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+      オーナー一覧
+    </h2>
   </x-slot>
 
   <div class="py-12">
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-      @if (session('success'))
-      <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-        {{ session('success') }}
-      </div>
-      @endif
-
       <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-        <div class="p-6">
-          <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead class="bg-gray-50 dark:bg-gray-700">
-              <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">ID</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">名前</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">メール</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">登録日</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">操作</th>
-              </tr>
-            </thead>
-            <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-              @forelse ($owners as $owner)
-              <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-gray-900 dark:text-gray-100">{{ $owner->id }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-gray-900 dark:text-gray-100">{{ $owner->name }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-gray-900 dark:text-gray-100">{{ $owner->email }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-gray-900 dark:text-gray-100">{{ $owner->created_at->format('Y-m-d') }}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                  <a href="{{ route('admin.owners.edit', $owner) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 mr-3">編集</a>
-                  <form action="{{ route('admin.owners.destroy', $owner) }}" method="POST" class="inline" onsubmit="return confirm('本当に削除しますか？');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="text-red-600 hover:text-red-900 dark:text-red-400">削除</button>
-                  </form>
-                </td>
-              </tr>
-              @empty
-              <tr>
-                <td colspan="5" class="px-6 py-4 text-center text-gray-500 dark:text-gray-400">
-                  オーナーが登録されていません
-                </td>
-              </tr>
-              @endforelse
-            </tbody>
-          </table>
-          <div class="mt-4">
-            {{ $owners->links() }}
-          </div>
+        <div class="p-6 text-gray-900 dark:text-gray-100">
+          <section class="text-gray-600 body-font">
+            <div class="container px-5 mx-auto">
+              <div class="lg:w-2/3 w-full mx-auto overflow-auto">
+                <table class="table-auto w-full text-left whitespace-no-wrap">
+                  <div class="flex justify-end mb-4">
+                    <button onClick="location.href=`{{ route('admin.owners.create') }}`" class="text-white bg-green-500 border-0 py-2 px-8 focus:outline-none hover:bg-green-600 rounded text-lg">新規登録する</button>
+                  </div><!-- / -->
+                  <thead>
+                    <tr>
+                      <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100 rounded-tl rounded-bl">名前</th>
+                      <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">メールアドレス</th>
+                      <th class="px-4 py-3 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100">作成日</th>
+                      <th class="w-10 title-font tracking-wider font-medium text-gray-900 text-sm bg-gray-100 rounded-tr rounded-br"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @foreach ($owners as $owner)
+                    <tr>
+                      <td class="px-4 py-3">{{ $owner->name }}</td>
+                      <td class="px-4 py-3">{{ $owner->email }}</td>
+                      <td class="px-4 py-3">{{ $owner->created_at->diffForHumans() }}</td>
+                      <td class="w-10 text-center">
+                        <input name="plan" type="radio">
+                      </td>
+                    </tr>
+                    @endforeach
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>
