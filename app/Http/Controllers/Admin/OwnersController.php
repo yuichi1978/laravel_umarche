@@ -64,27 +64,38 @@ class OwnersController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Owner $owner)
+    public function edit($id)
     {
+        $owner = Owner::findOrFail($id);
+        // dd($owner);
         return view('admin.owners.edit', compact('owner'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Owner $owner)
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:owners,email,' . $owner->id],
-        ]);
+        $owner = Owner::findOrFail($id);
+        $owner->name = $request->name;
+        $owner->email = $request->email;
+        $owner->password = Hash::make($request->password);
+        $owner->save();
 
-        $owner->update([
-            'name' => $request->name,
-            'email' => $request->email,
-        ]);
+        // $request->validate([
+        //     'name' => ['required', 'string', 'max:255'],
+        //     'email' => ['required', 'string', 'email', 'max:255', 'unique:owners,email,' . $owner->id],
+        // ]);
 
-        return redirect()->route('admin.owners.index')->with('success', 'オーナー情報を更新しました');
+        // $owner->update([
+        //     'name' => $request->name,
+        //     'email' => $request->email,
+        // ]);
+
+        // return redirect()->route('admin.owners.index')->with('success', 'オーナー情報を更新しました');
+        return redirect()
+        ->route('admin.owners.index')
+        ->with('message', 'オーナー情報を更新しました。');
     }
 
     /**
