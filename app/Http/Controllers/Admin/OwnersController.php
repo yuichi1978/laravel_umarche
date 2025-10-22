@@ -47,7 +47,10 @@ class OwnersController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('admin.owners.index')->with('success', 'オーナーを登録しました');
+        return redirect()
+        ->route('admin.owners.index')
+        ->with('message', 'オーナー登録を実施しました。');
+        // ->with('success', 'オーナーを登録しました');
     }
 
     /**

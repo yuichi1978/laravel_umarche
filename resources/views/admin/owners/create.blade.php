@@ -13,37 +13,44 @@
             <div class="container mx-auto px-5">
               <h1 class="text-white text-center text-3xl mb-5">オーナー登録</h1>
               <div class="lg:w-1/2 md:w-2/3 mx-auto">
-                <div class="-m-2">
-                  <div class="p-2 w-1/2 mx-auto">
-                    <div class="relative">
-                      <label for="name" class="leading-7 text-sm text-gray-400">オーナー名</label>
-                      <input type="text" id="name" name="name" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
+                <form method="post" action="{{ route('admin.owners.store') }}">
+                  @csrf
+                  <div class="-m-2">
+                    <div class="p-2 w-1/2 mx-auto">
+                      <div class="relative">
+                        <label for="name" class="leading-7 text-sm text-gray-400">オーナー名</label>
+                        <input type="text" id="name" name="name" value="{{ old('name') }}" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
+                        <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                      </div>
+                    </div>
+                    <div class="p-2 w-1/2 mx-auto">
+                      <div class="relative">
+                        <label for="email" class="leading-7 text-sm text-gray-400">メールアドレス</label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
+                        <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                      </div>
+                    </div>
+                    <div class="p-2 w-1/2 mx-auto">
+                      <div class="relative">
+                        <label for="password" class="leading-7 text-sm text-gray-400">パスワード</label>
+                        <input type="password" id="password" name="password" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
+                        <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                      </div>
+                    </div>
+                    <div class="p-2 w-1/2 mx-auto">
+                      <div class="relative">
+                        <label for="password_confirmation" class="leading-7 text-sm text-gray-400">パスワード確認用</label>
+                        <input type="password" id="password_confirmation" name="password_confirmation" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
+                        <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                      </div>
                     </div>
                   </div>
-                  <div class="p-2 w-1/2 mx-auto">
-                    <div class="relative">
-                      <label for="email" class="leading-7 text-sm text-gray-400">メールアドレス</label>
-                      <input type="email" id="email" name="email" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
-                    </div>
+                  <div class="p-2 max-w-sm mx-auto w-[300px] flex justify-around mt-4">
+                    <a href="{{ route('admin.owners.index') }}" class="inline-block bg-gray-200 border-0 py-2 px-8 hover:bg-gray-400 rounded text-lg text-center">戻る</a>
+                    <button type="submit" class="text-white bg-green-500 border-0 py-2 px-8 focus:outline-none hover:bg-green-600 rounded text-lg">登録する</button>
                   </div>
-                  <div class="p-2 w-1/2 mx-auto">
-                    <div class="relative">
-                      <label for="password" class="leading-7 text-sm text-gray-400">パスワード</label>
-                      <input type="password" id="password" name="password" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
-                    </div>
-                  </div>
-                  <div class="p-2 w-1/2 mx-auto">
-                    <div class="relative">
-                      <label for="password_confirmation" class="leading-7 text-sm text-gray-400">パスワード確認用</label>
-                      <input type="password" id="password_confirmation" name="password_confirmation" required class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out">
-                    </div>
-                  </div>
-                </div>
+                </form>
               </div><!-- /.lg:w-1/2 md:w-2/3 mx-auto -->
-              <div class="p-2 max-w-sm mx-auto w-[300px] flex justify-around mt-4">
-                <button onClick="location.href=`{{ route('admin.owners.index') }}`" class="bg-gray-200 border-0 py-2 px-8 focus:outline-none hover:bg-gray-400 rounded text-lg">戻る</button>
-                <button class="text-white bg-green-500 border-0 py-2 px-8 focus:outline-none hover:bg-green-600 rounded text-lg">登録する</button>
-              </div>
             </div>
           </section>
         </div>
