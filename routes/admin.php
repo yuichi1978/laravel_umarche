@@ -45,6 +45,12 @@ Route::prefix('admin')->middleware('auth:admins')->name('admin.')->group(functio
     return view('admin.dashboard');
   })->middleware('verified')->name('dashboard');
 
+  Route::prefix('expired-owners')->group(function() {
+    Route::get('/', [OwnersController::class, 'expiredOwnerIndex'])->name('expired-owners.index');
+    Route::post('{owner}', [OwnersController::class, 'expiredOwnerDestroy'])->name('expired-owners.destroy');
+  });
+
+
   Route::resource('owners', OwnersController::class);
 
   Route::get('verify-email', EmailVerificationPromptController::class)->name('verification.notice');

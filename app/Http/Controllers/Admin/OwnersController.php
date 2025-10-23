@@ -48,8 +48,8 @@ class OwnersController extends Controller
         ]);
 
         return redirect()
-        ->route('admin.owners.index')
-        ->with('message', 'オーナー登録を実施しました。');
+            ->route('admin.owners.index')
+            ->with(['message' => 'オーナー登録を実施しました。', 'status' => 'info']);
         // ->with('success', 'オーナーを登録しました');
     }
 
@@ -82,28 +82,33 @@ class OwnersController extends Controller
         $owner->password = Hash::make($request->password);
         $owner->save();
 
-        // $request->validate([
-        //     'name' => ['required', 'string', 'max:255'],
-        //     'email' => ['required', 'string', 'email', 'max:255', 'unique:owners,email,' . $owner->id],
-        // ]);
-
-        // $owner->update([
-        //     'name' => $request->name,
-        //     'email' => $request->email,
-        // ]);
-
         // return redirect()->route('admin.owners.index')->with('success', 'オーナー情報を更新しました');
         return redirect()
-        ->route('admin.owners.index')
-        ->with('message', 'オーナー情報を更新しました。');
+            ->route('admin.owners.index')
+            ->with(['message' => 'オーナー情報を更新しました。', 'status' => 'info']);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Owner $owner)
+    public function destroy($id)
     {
-        $owner->delete();
-        return redirect()->route('admin.owners.index')->with('success', 'オーナーを削除しました');
+        Owner::findOrFail($id)->delete(); // ソフトデリート
+
+        return redirect()
+            ->route('admin.owners.index')
+            ->with(['message' => 'オーナー情報を削除しました。', 'status' => 'alert']);
+    }
+
+    public function expiredOwnerIndex()
+    {
+        $expiredOwners = Owner::onlyTrashed()->get();
+        return view('admin.expired-owners', compact('expiredOwners'));
+    }
+
+    public function expiredOwnerDestroy($id)
+    {
+        Owner::onlyTrashed()->findOrFail($id)->forceDelete();
+        return redirect()->route('admin.expired-owners.index');
     }
 }
