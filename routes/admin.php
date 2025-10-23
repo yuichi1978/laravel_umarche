@@ -22,7 +22,8 @@ Route::get('/admin', function () {
 })->name('admin.home');
 
 Route::resource('owners', OwnersController::class)
-->middleware('auth:admin');
+->middleware('auth:admin')
+->except(['show']);
 
 // 管理者用ゲストルート（未ログイン）
 Route::prefix('admin')->middleware('guest:admins')->name('admin.')->group(function () {
