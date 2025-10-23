@@ -17,7 +17,7 @@ class OwnersController extends Controller
      */
     public function index()
     {
-        $owners = Owner::all();
+        $owners = Owner::select('id', 'name', 'email', 'created_at')->paginate(3);
 
         return view('admin.owners.index', compact('owners'));
     }
